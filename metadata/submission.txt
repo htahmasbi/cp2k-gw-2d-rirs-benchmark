@@ -1,0 +1,7 @@
+smoke_job=939096
+full_array_job=939251
+array_range=1-119
+concurrent=8
+time=02:00:00
+partition=cpu-genoa-casus
+account=casus
