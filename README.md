@@ -87,6 +87,23 @@ The `O2Sn2__aug_DZVP_MOLOPT_GTH_tier_1__gapw__ri4rs10_k16` case oscillated with 
 - `scripts/generate_gw2d_benchmark.py`: input generator
 - `scripts/sync_results.sh`: copies completed outputs and bandstructure files from ROSI
 - `scripts/make_results_table.py`: generates `RESULTS.md` and updates this README
+- `scripts/plot_gw_gaps.py`: plots gaps by structure, one line per basis/method/RI-RS setting
+
+## Gap plots
+
+Each structure has 20 points, one per basis/method/RI-RS setting. Points are horizontally offset so overlapping settings remain visible; points with the same setting are connected across structures.
+
+- [Interactive HTML](plots/gw_gaps_by_structure.html): switch between `SCF`, `SCF+SOC`, `G0W0`, and `G0W0+SOC`
+- [G0W0](plots/gw_gaps_by_structure_gw.png)
+- [G0W0+SOC](plots/gw_gaps_by_structure_gw_soc.png)
+- [SCF](plots/gw_gaps_by_structure_scf.png)
+- [SCF+SOC](plots/gw_gaps_by_structure_scf_soc.png)
+
+Regenerate with:
+
+```bash
+python3 scripts/plot_gw_gaps.py --title "Otus CP2K GW benchmark"
+```
 
 ## Results
 
