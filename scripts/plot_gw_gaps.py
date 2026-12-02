@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 import argparse
 import sys
-from itertools import product
 from pathlib import Path
 
 import matplotlib
@@ -9,6 +8,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import plotly.graph_objects as go
+from matplotlib.lines import Line2D
+from plotly.subplots import make_subplots
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_results_table as mrt
@@ -17,8 +18,36 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT_DIR = ROOT / "plots"
 
 BASIS_ORDER = ["aug-SZ2", "aug-DZ1", "aug-DZ2", "aug-TZ1", "aug-TZ2"]
-METHOD_ORDER = ["GPW", "GAPW"]
-SETTING_ORDER = [("3", "8"), ("4", "10")]
+BASIS_ALIASES = {
+    "aug-SZV-MOLOPT-GTH-tier-2": "aug-SZ2",
+    "aug-DZVP-MOLOPT-GTH-tier-1": "aug-DZ1",
+    "aug-DZVP-MOLOPT-GTH-tier-2": "aug-DZ2",
+    "aug-TZVP-MOLOPT-GTH-tier-1": "aug-TZ1",
+    "aug-TZVP-MOLOPT-GTH-tier-2": "aug-TZ2",
+}
+BASIS_LABELS = {
+    "aug-SZ2": "SZV-2",
+    "aug-DZ1": "DZVP-1",
+    "aug-DZ2": "DZVP-2",
+    "aug-TZ1": "TZVP-1",
+    "aug-TZ2": "TZVP-2",
+}
+CLASSES = [
+    ("GPW", "3", "8"),
+    ("GPW", "4", "10"),
+    ("GAPW", "3", "8"),
+    ("GAPW", "4", "10"),
+]
+CONFIGS = [
+    (basis, method, ri, rs)
+    for basis in BASIS_ORDER
+    for method, ri, rs in CLASSES
+]
+CONFIG_INDEX = {config: index for index, config in enumerate(CONFIGS)}
+
+METHOD_COLORS = {"GPW": "#1f77b4", "GAPW": "#e07b00"}
+SETTING_MARKERS = {("3", "8"): "o", ("4", "10"): "s"}
+PLOTLY_SETTING_SYMBOLS = {("3", "8"): "circle", ("4", "10"): "square"}
 
 METRICS = {
     "scf": ("SCF gap", "SCF indirect gap (eV)"),
@@ -34,18 +63,6 @@ ROW_INDEX = {
     "scf_soc": 7,
 }
 
-CONFIGS = [
-    (basis, method, ri, rs)
-    for basis, method, (ri, rs) in product(
-        BASIS_ORDER, METHOD_ORDER, SETTING_ORDER
-    )
-]
-
-COLORS = [
-    matplotlib.colors.to_hex(matplotlib.colormaps["tab20"](i / 19))
-    for i in range(len(CONFIGS))
-]
-
 
 def as_float(value):
     try:
@@ -54,9 +71,17 @@ def as_float(value):
         return None
 
 
+def canonical_basis(value):
+    return BASIS_ALIASES.get(value, value)
+
+
 def config_label(config):
     basis, method, ri, rs = config
-    return f"{basis} | {method} | {ri}/{rs}"
+    return f"{BASIS_LABELS.get(basis, basis)} {method} {ri}/{rs}"
+
+
+def class_label(method, ri, rs):
+    return f"{method} {ri}/{rs}"
 
 
 def read_values():
@@ -69,7 +94,15 @@ def read_values():
         if material not in materials:
             materials.append(material)
 
-        config = (row["basis"], row["method"], row["ri"], row["rs"])
+        config = (
+            canonical_basis(row["basis"]),
+            row["method"],
+            row["ri"],
+            row["rs"],
+        )
+        if config not in CONFIG_INDEX:
+            continue
+
         raw = mrt.row_values(row)
         for metric, index in ROW_INDEX.items():
             values[(metric, material, config)] = as_float(raw[index])
@@ -77,161 +110,263 @@ def read_values():
     return materials, values
 
 
-def offsets(dodge):
-    if not dodge:
-        return [0.0] * len(CONFIGS)
+def legend_handles():
+    handles = []
+    for method, ri, rs in CLASSES:
+        handles.append(
+            Line2D(
+                [0],
+                [0],
+                marker=SETTING_MARKERS[(ri, rs)],
+                linestyle="None",
+                markerfacecolor=METHOD_COLORS[method],
+                markeredgecolor="white",
+                markeredgewidth=0.5,
+                markersize=8,
+                label=class_label(method, ri, rs),
+            )
+        )
+    return handles
 
-    width = 0.72
-    step = width / (len(CONFIGS) - 1)
-    return [(i - (len(CONFIGS) - 1) / 2) * step for i in range(len(CONFIGS))]
 
-
-def make_static(metric, materials, values, output_dir, dpi, title):
-    fig, ax = plt.subplots(figsize=(15, 8))
-    x_offsets = offsets(True)
-    ylabel = METRICS[metric][1]
+def style_panel(ax, material, metric, values, tick_fontsize):
+    xs = []
+    ys = []
+    colors = []
+    markers = []
 
     for index, config in enumerate(CONFIGS):
-        xs = []
-        ys = []
-        for material_index, material in enumerate(materials):
-            value = values.get((metric, material, config))
-            if value is None:
-                continue
-            xs.append(material_index + x_offsets[index])
-            ys.append(value)
-
-        if not ys:
+        value = values.get((metric, material, config))
+        if value is None:
             continue
+        xs.append(index)
+        ys.append(value)
+        colors.append(METHOD_COLORS[config[1]])
+        markers.append(SETTING_MARKERS[(config[2], config[3])])
 
-        ax.plot(
-            xs,
-            ys,
-            color=COLORS[index],
-            marker="o",
-            markersize=4,
-            linewidth=1.1,
-            alpha=0.82,
-            label=config_label(config),
+    for group in range(len(BASIS_ORDER)):
+        if group % 2 == 0:
+            ax.axvspan(group * 4 - 0.5, group * 4 + 3.5, color="0.965", zorder=0)
+
+    for boundary in range(1, len(BASIS_ORDER)):
+        ax.axvline(boundary * 4 - 0.5, color="0.82", linewidth=0.7, zorder=1)
+
+    for x, y, color, marker in zip(xs, ys, colors, markers):
+        ax.scatter(
+            [x],
+            [y],
+            s=52,
+            marker=marker,
+            color=color,
+            edgecolor="white",
+            linewidth=0.5,
+            zorder=3,
         )
 
-    ax.set_xticks(range(len(materials)), materials, rotation=20, ha="right")
-    ax.set_xlim(-0.6, len(materials) - 0.4)
-    ax.set_xlabel("Structure")
-    ax.set_ylabel(ylabel)
-    ax.set_title(f"{title}: {ylabel}")
-    ax.grid(axis="y", alpha=0.25)
-    ax.legend(
-        loc="upper left",
-        bbox_to_anchor=(1.01, 1.0),
-        frameon=False,
-        fontsize=7.5,
+    ax.set_xticks(
+        range(len(CONFIGS)),
+        [config_label(config) for config in CONFIGS],
+        rotation=90,
+        fontsize=tick_fontsize,
     )
+    ax.set_xlim(-0.6, len(CONFIGS) - 0.4)
+    ax.set_xlabel("Basis | method | RI/RS")
+    ax.set_ylabel(METRICS[metric][1])
+    ax.grid(axis="y", alpha=0.25)
+    ax.tick_params(axis="x", length=2, pad=2)
+
+    if ys:
+        span = max(max(ys) - min(ys), 0.1)
+        ax.set_ylim(min(ys) - 0.12 * span, max(ys) + 0.22 * span)
+
+
+def make_combined(metric, materials, values, output_dir, dpi, title):
+    fig, axes = plt.subplots(3, 2, figsize=(20, 15), constrained_layout=True)
+
+    for ax, material in zip(axes.flat, materials):
+        style_panel(ax, material, metric, values, tick_fontsize=6.5)
+        ax.set_title(material, fontsize=12)
+
+    fig.legend(
+        handles=legend_handles(),
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.975),
+        ncol=4,
+        frameon=False,
+        fontsize=9,
+    )
+    fig.suptitle(f"{title}: {METRICS[metric][1]}", fontsize=15, y=1.0)
     fig.savefig(
-        output_dir / f"gw_gaps_by_structure_{metric}.png",
+        output_dir / f"gap_by_setting_{metric}.png",
         dpi=dpi,
         bbox_inches="tight",
     )
     plt.close(fig)
 
 
+def make_individual(metric, materials, values, output_dir, dpi, title):
+    metric_dir = output_dir / "by_structure" / metric
+    metric_dir.mkdir(parents=True, exist_ok=True)
+
+    for material in materials:
+        fig, ax = plt.subplots(figsize=(14, 6), constrained_layout=True)
+        style_panel(ax, material, metric, values, tick_fontsize=8)
+        ax.set_title(f"{material}: {METRICS[metric][1]}", fontsize=14)
+        ax.legend(
+            handles=legend_handles(),
+            title="Method | RI/RS",
+            loc="upper left",
+            bbox_to_anchor=(1.01, 1.0),
+            frameon=False,
+            fontsize=9,
+        )
+        fig.savefig(
+            metric_dir / f"{material.replace('/', '_')}.png",
+            dpi=dpi,
+            bbox_inches="tight",
+        )
+        plt.close(fig)
+
+
 def make_interactive(metrics, materials, values, output_dir, title):
-    traces = []
+    rows = 3
+    cols = 2
+    fig = make_subplots(
+        rows=rows,
+        cols=cols,
+        subplot_titles=materials,
+        vertical_spacing=0.12,
+        horizontal_spacing=0.08,
+    )
+
     trace_metrics = []
-    x_offsets = offsets(True)
+    trace_material_indexes = []
 
     for metric in metrics:
-        for index, config in enumerate(CONFIGS):
-            xs = []
-            ys = []
-            labels = []
-            for material_index, material in enumerate(materials):
-                value = values.get((metric, material, config))
-                if value is None:
-                    continue
-                xs.append(material_index + x_offsets[index])
-                ys.append(value)
-                labels.append(material)
+        for material_index, material in enumerate(materials):
+            row = material_index // cols + 1
+            col = material_index % cols + 1
 
-            traces.append(
-                go.Scatter(
-                    x=xs,
-                    y=ys,
-                    mode="lines+markers",
-                    name=config_label(config),
-                    legendgroup=config_label(config),
-                    line={"color": COLORS[index], "width": 1.2},
-                    marker={"color": COLORS[index], "size": 6},
-                    opacity=0.85,
-                    visible=(metric == metrics[0]),
-                    showlegend=(metric == metrics[0]),
-                    customdata=labels,
-                    hovertemplate=(
-                        "<b>%{customdata}</b><br>"
-                        + config_label(config)
-                        + "<br>"
-                        + METRICS[metric][1]
-                        + ": %{y:.3f} eV<extra></extra>"
+            for class_index, (method, ri, rs) in enumerate(CLASSES):
+                xs = []
+                ys = []
+                customdata = []
+
+                for basis_index, basis in enumerate(BASIS_ORDER):
+                    config = (basis, method, ri, rs)
+                    value = values.get((metric, material, config))
+                    if value is None:
+                        continue
+                    xs.append(basis_index * len(CLASSES) + class_index)
+                    ys.append(value)
+                    customdata.append([material, config_label(config)])
+
+                label = class_label(method, ri, rs)
+                fig.add_trace(
+                    go.Scatter(
+                        x=xs,
+                        y=ys,
+                        mode="markers",
+                        name=label,
+                        legendgroup=label,
+                        showlegend=(metric == metrics[0] and material_index == 0),
+                        visible=(metric == metrics[0]),
+                        marker={
+                            "color": METHOD_COLORS[method],
+                            "symbol": PLOTLY_SETTING_SYMBOLS[(ri, rs)],
+                            "size": 8,
+                            "line": {"color": "white", "width": 0.6},
+                        },
+                        customdata=customdata,
+                        hovertemplate=(
+                            "<b>%{customdata[0]}</b><br>"
+                            "%{customdata[1]}<br>"
+                            + METRICS[metric][1]
+                            + ": %{y:.3f} eV<extra></extra>"
+                        ),
                     ),
+                    row=row,
+                    col=col,
                 )
-            )
-            trace_metrics.append(metric)
+                trace_metrics.append(metric)
+                trace_material_indexes.append(material_index)
 
     buttons = []
     for metric in metrics:
         visible = [item == metric for item in trace_metrics]
+        showlegend = [
+            item == metric and material_index == 0
+            for item, material_index in zip(trace_metrics, trace_material_indexes)
+        ]
+
+        yaxis_updates = {}
+        for index in range(1, len(materials) + 1):
+            axis = "yaxis" if index == 1 else f"yaxis{index}"
+            yaxis_updates[axis] = {
+                "title": {"text": METRICS[metric][1]},
+                "autorange": True,
+            }
+
         buttons.append(
             {
                 "label": METRICS[metric][0],
                 "method": "update",
                 "args": [
-                    {"visible": visible, "showlegend": visible},
+                    {"visible": visible, "showlegend": showlegend},
                     {
-                        "title.text": f"{title}: {METRICS[metric][1]}",
-                        "yaxis.title.text": METRICS[metric][1],
+                        **yaxis_updates,
+                        "title": {"text": f"{title}: {METRICS[metric][1]}"},
                     },
                 ],
             }
         )
 
-    fig = go.Figure(data=traces)
     fig.update_layout(
         template="plotly_white",
-        title=f"{title}: {METRICS[metrics[0]][1]}",
-        xaxis={
-            "title": "Structure",
-            "tickmode": "array",
-            "tickvals": list(range(len(materials))),
-            "ticktext": materials,
-            "range": [-0.6, len(materials) - 0.4],
-        },
-        yaxis={"title": METRICS[metrics[0]][1]},
+        title={"text": f"{title}: {METRICS[metrics[0]][1]}", "y": 0.985},
+        width=1600,
+        height=1550,
         hovermode="closest",
-        width=1300,
-        height=750,
-        legend={"x": 1.02, "y": 1, "font": {"size": 10}},
-        margin={"r": 250},
+        legend={
+            "orientation": "h",
+            "yanchor": "bottom",
+            "y": 1.02,
+            "xanchor": "center",
+            "x": 0.5,
+        },
+        margin={"t": 170, "r": 50, "b": 70, "l": 80},
         updatemenus=[
             {
                 "buttons": buttons,
                 "direction": "down",
                 "showactive": True,
                 "x": 0.0,
-                "y": 1.15,
+                "y": 1.12,
                 "xanchor": "left",
                 "yanchor": "top",
             }
         ],
     )
+    fig.update_xaxes(
+        tickmode="array",
+        tickvals=list(range(len(CONFIGS))),
+        ticktext=[config_label(config) for config in CONFIGS],
+        tickangle=90,
+        tickfont={"size": 8},
+        title_text="Basis | method | RI/RS",
+    )
+    fig.update_yaxes(title_text=METRICS[metrics[0]][1])
+    fig.update_annotations(font_size=13)
+
     fig.write_html(
-        output_dir / "gw_gaps_by_structure.html",
+        output_dir / "gap_by_setting.html",
         include_plotlyjs="cdn",
     )
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Plot benchmark gaps by structure, one line per input setting."
+        description="Plot each structure's gap for every basis/method/RI-RS setting."
     )
     parser.add_argument(
         "--metrics",
@@ -252,16 +387,28 @@ def main():
         help="Title prefix for the figures.",
     )
     parser.add_argument("--dpi", type=int, default=200, help="Static image DPI.")
+    parser.add_argument(
+        "--no-individual",
+        action="store_true",
+        help="Skip per-structure PNG files.",
+    )
     parser.add_argument("--no-html", action="store_true", help="Skip interactive HTML.")
-    parser.add_argument("--no-static", action="store_true", help="Skip static PNGs.")
     args = parser.parse_args()
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     materials, values = read_values()
 
-    if not args.no_static:
-        for metric in args.metrics:
-            make_static(
+    for metric in args.metrics:
+        make_combined(
+            metric,
+            materials,
+            values,
+            args.output_dir,
+            args.dpi,
+            args.title,
+        )
+        if not args.no_individual:
+            make_individual(
                 metric,
                 materials,
                 values,

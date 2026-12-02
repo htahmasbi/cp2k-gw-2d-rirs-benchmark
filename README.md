@@ -91,13 +91,16 @@ The `O2Sn2__aug_DZVP_MOLOPT_GTH_tier_1__gapw__ri4rs10_k16` case oscillated with 
 
 ## Gap plots
 
-Each structure has 20 points, one per basis/method/RI-RS setting. Points are horizontally offset so overlapping settings remain visible; points with the same setting are connected across structures.
+Each structure has its own panel. The x-axis lists all 20 basis/method/RI-RS settings, and the y-axis is the gap in eV. Each panel uses a zoomed y-range to make setting-to-setting differences visible.
 
-- [Interactive HTML](plots/gw_gaps_by_structure.html): switch between `SCF`, `SCF+SOC`, `G0W0`, and `G0W0+SOC`
-- [G0W0](plots/gw_gaps_by_structure_gw.png)
-- [G0W0+SOC](plots/gw_gaps_by_structure_gw_soc.png)
-- [SCF](plots/gw_gaps_by_structure_scf.png)
-- [SCF+SOC](plots/gw_gaps_by_structure_scf_soc.png)
+- [Interactive HTML](plots/gap_by_setting.html): switch between `SCF`, `SCF+SOC`, `G0W0`, and `G0W0+SOC`
+- [G0W0 overview](plots/gap_by_setting_gw.png)
+- [G0W0+SOC overview](plots/gap_by_setting_gw_soc.png)
+- [SCF overview](plots/gap_by_setting_scf.png)
+- [SCF+SOC overview](plots/gap_by_setting_scf_soc.png)
+- Individual structure plots: [`plots/by_structure/`](plots/by_structure/)
+
+Basis labels: `SZV-2` = `aug-SZV-MOLOPT-GTH-tier-2`, `DZVP-1/2` = `aug-DZVP-MOLOPT-GTH-tier-1/2`, and `TZVP-1/2` = `aug-TZVP-MOLOPT-GTH-tier-1/2`.
 
 Regenerate with:
 
