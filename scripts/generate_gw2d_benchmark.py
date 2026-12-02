@@ -81,6 +81,11 @@ for material, basis, source in sources:
             case_dir = OUT / case_id
             case_dir.mkdir(parents=True, exist_ok=True)
             text = transform(source.read_text(errors='ignore'), material, basis, method, ri, rs, nk, project)
+            if case_id == 'O2Sn2__aug_DZVP_MOLOPT_GTH_tier_1__gapw__ri4rs10_k16':
+                text = text.replace('MAX_SCF 200', 'MAX_SCF 500')
+                text = text.replace('ALPHA 0.1', 'ALPHA 0.05')
+                text = text.replace('BETA 1.5', 'BETA 1.0')
+                text = text.replace('NBROYDEN 10', 'NBROYDEN 20')
             (case_dir / 'run.inp').write_text(text)
             cases.append({
                 'case_id': case_id,
@@ -111,6 +116,7 @@ array_script = f'''#!/bin/bash
 #SBATCH --get-user-env
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=8
+#SBATCH --ntasks-per-socket=4
 #SBATCH --cpus-per-task=4
 #SBATCH --time=02:00:00
 #SBATCH --mem-per-cpu=7800M
@@ -125,7 +131,9 @@ export OMP_STACKSIZE=256M
 mapfile -t CASE_DIRS < {OUT}/manifest_paths.txt
 CASE_DIR=${{CASE_DIRS[$SLURM_ARRAY_TASK_ID]}}
 cd "$CASE_DIR"
-mpirun --map-by ppr:8:node:PE=4 --bind-to core {CP2K} -i run.inp > run.out 2>&1
+PROCS_PER_SOCKET=$(( SLURM_NTASKS / 2 ))
+(( PROCS_PER_SOCKET > 0 )) || PROCS_PER_SOCKET=1
+mpirun -np "$SLURM_NTASKS" --map-by ppr:${{PROCS_PER_SOCKET}}:socket:PE=${{SLURM_CPUS_PER_TASK}} --bind-to core {CP2K} -i run.inp > run.out 2>&1
 '''
 (OUT / 'submit_array.sh').write_text(array_script)
 print('CASES', len(cases))

@@ -6,6 +6,7 @@
 #SBATCH --get-user-env
 #SBATCH --nodes=1
 #SBATCH --ntasks-per-node=8
+#SBATCH --ntasks-per-socket=4
 #SBATCH --cpus-per-task=4
 #SBATCH --time=02:00:00
 #SBATCH --mem-per-cpu=7800M
@@ -20,4 +21,6 @@ export OMP_STACKSIZE=256M
 mapfile -t CASE_DIRS < /bigdata/casus/fwuk/tahmas41/gw_benchmark_2d_20261201/manifest_paths.txt
 CASE_DIR=${CASE_DIRS[$SLURM_ARRAY_TASK_ID]}
 cd "$CASE_DIR"
-mpirun --map-by ppr:8:node:PE=4 --bind-to core /bigdata/casus/fwuk/tahmas41/cp2k_master_20261126/install/bin/cp2k.psmp -i run.inp > run.out 2>&1
+PROCS_PER_SOCKET=$(( SLURM_NTASKS / 2 ))
+(( PROCS_PER_SOCKET > 0 )) || PROCS_PER_SOCKET=1
+mpirun -np "$SLURM_NTASKS" --map-by ppr:${PROCS_PER_SOCKET}:socket:PE=${SLURM_CPUS_PER_TASK} --bind-to core /bigdata/casus/fwuk/tahmas41/cp2k_master_20261126/install/bin/cp2k.psmp -i run.inp > run.out 2>&1
