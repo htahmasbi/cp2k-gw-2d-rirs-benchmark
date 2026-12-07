@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copy run.out of every finished case from ROSI. Bandstructure files stay on ROSI
+# (REMOTE_ROOT/<case>/bandstructure_*) to keep the repository small.
 set -euo pipefail
 
 LOCAL_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -18,7 +20,4 @@ while IFS=$'\t' read -r case_id material basis method ri rs nk source dir; do
   mkdir -p "$LOCAL_ROOT/results/$case_id"
   scp -o BatchMode=yes "rosi:$REMOTE_ROOT/$case_id/run.out" "$LOCAL_ROOT/results/$case_id/run.out"
 
-  if ssh "${SSH_OPTS[@]}" rosi "test -f '$REMOTE_ROOT/$case_id/bandstructure_SCF_and_G0W0'"; then
-    scp -o BatchMode=yes "rosi:$REMOTE_ROOT/$case_id/bandstructure_SCF_and_G0W0" "$LOCAL_ROOT/results/$case_id/bandstructure_SCF_and_G0W0"
-  fi
 done < "$LOCAL_ROOT/metadata/manifest.tsv"

@@ -1,19 +1,3 @@
-CPU_SET_HEX_STR_SIZE: 257, Size of mstr: 257
-cpu-bind=MASK - lcn1508, task  0  0 [2966928]: mask |--------|--------|BBBB----|--------|--------|--------|--------|--------|--------|--------|--------|--------||||--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------| set
-CPU_SET_HEX_STR_SIZE: 257, Size of mstr: 257
-cpu-bind=MASK - lcn1508, task  1  1 [2966929]: mask |--------|--------|----BBBB|--------|--------|--------|--------|--------|--------|--------|--------|--------||||--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------| set
-CPU_SET_HEX_STR_SIZE: 257, Size of mstr: 257
-cpu-bind=MASK - lcn1508, task  2  2 [2966930]: mask |--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|BBBB----||||--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------| set
-CPU_SET_HEX_STR_SIZE: 257, Size of mstr: 257
-cpu-bind=MASK - lcn1508, task  3  3 [2966931]: mask |--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|----BBBB||||--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------| set
-CPU_SET_HEX_STR_SIZE: 257, Size of mstr: 257
-cpu-bind=MASK - lcn1508, task  4  4 [2966932]: mask |--------|--------|--------|--------|--------|BBBB----|--------|--------|--------|--------|--------|--------||||--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------| set
-CPU_SET_HEX_STR_SIZE: 257, Size of mstr: 257
-cpu-bind=MASK - lcn1508, task  5  5 [2966933]: mask |--------|--------|--------|--------|--------|----BBBB|--------|--------|--------|--------|--------|--------||||--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------| set
-CPU_SET_HEX_STR_SIZE: 257, Size of mstr: 257
-cpu-bind=MASK - lcn1508, task  6  6 [2966934]: mask |--------|--------|--------|--------|--------|--------|--------|--------|BBBB----|--------|--------|--------||||--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------| set
-CPU_SET_HEX_STR_SIZE: 257, Size of mstr: 257
-cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|--------|--------|--------|--------|--------|----BBBB|--------|--------|--------||||--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------| set
  DBCSR| CPU Multiplication driver                                           XSMM (U)
  DBCSR| Multrec recursion limit                                              512 (U)
  DBCSR| Multiplication stack size                                           1000 (D)
@@ -34,35 +18,34 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-02 12:30:23.040
- ***** ** ***  *** **   PROGRAM STARTED ON                               lcn1508
- **    ****   ******    PROGRAM STARTED BY                               hpchota
- ***** **    ** ** **   PROGRAM PROCESS ID                               2966928
-  **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-nniap/hpchota/gw_ben
-                                           chmark_2d_20261201/inputs/2D_MoSe2__a
-                                           ug_TZ2__gapw__ri4rs10_k16
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-03 18:18:44.011
+ ***** ** ***  *** **   PROGRAM STARTED ON                                cge003
+ **    ****   ******    PROGRAM STARTED BY                              tahmas41
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2739911
+  **** **  *******  **  PROGRAM STARTED IN /bigdata/casus/fwuk/tahmas41/gw_bench
+                                           mark_2d_20261201/2D_MoSe2__aug_TZ2__g
+                                           apw__ri4rs10_k16
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
  CP2K| source code revision number:                                      d002a77
  CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu elpa parallel scalapack cosma
- CP2K|             plumed2 spglib openblas libvori libbqb hdf5 trexio greenx lib
- CP2K|            bwignernj
+ CP2K|             spglib openblas libvori libbqb hdf5 libwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-11-27 13:54:23
- CP2K| Program compiled on                                                cn0635
- CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled at                                   2026-11-26 16:02:16
+ CP2K| Program compiled on                                                 rosi5
+ CP2K| Program compiled with                                  GCC version 14.2.0
  CP2K| Program compiled for                                               x86_64
- CP2K| Program compiled in    /scratch/hpc-prf-nniap/hpchota/cp2k_master_otus/bu
- CP2K|                        ild_gcc
- CP2K| Program executable     /scratch/hpc-prf-nniap/hpchota/cp2k_master_otus/in
- CP2K|                        stall_gcc/bin/cp2k.psmp
- CP2K| Data directory path    /scratch/hpc-prf-nniap/hpchota/cp2k_master_otus/in
- CP2K|                        stall_gcc/share/cp2k/data
+ CP2K| Program compiled in    /bigdata/casus/fwuk/tahmas41/cp2k_master_20261126/
+ CP2K|                        build
+ CP2K| Program executable     /bigdata/casus/fwuk/tahmas41/cp2k_master_20261126/
+ CP2K|                        install/bin/cp2k.psmp
+ CP2K| Data directory path    /bigdata/casus/fwuk/tahmas41/cp2k_master_20261126/
+ CP2K|                        install/share/cp2k/data
  CP2K| Input file name                                                   run.inp
 
  GLOBAL| Force Environment number                                              1
- GLOBAL| Basis set file name            /scratch/hpc-prf-nniap/hpchota/CP2K_GW_h
- GLOBAL| Potential file name            /scratch/hpc-prf-nniap/hpchota/CP2K_GW_h
+ GLOBAL| Basis set file name            /bigdata/casus/fwuk/tahmas41/from_Jan/CP
+ GLOBAL| Potential file name            /bigdata/casus/fwuk/tahmas41/from_Jan/CP
  GLOBAL| MM Potential file name                                     MM_POTENTIAL
  GLOBAL| Coordinate file name                                      __STD_INPUT__
  GLOBAL| Method name                                                        CP2K
@@ -83,18 +66,18 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  GLOBAL| Number of distributed systems (nodes)                                 1
  GLOBAL| Number of threads for this process                                    4
  GLOBAL| This output is from process                                           0
- GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
- GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                       256M
+ GLOBAL| CPU model name                          AMD EPYC 9654 96-Core Processor
 
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
- MEMORY| MemTotal           1583754216    1583754216    1583754216    1583754216
- MEMORY| MemFree            1491480176    1491480176    1491480176    1491480176
- MEMORY| Buffers                 18212         18212         18212         18212
- MEMORY| Cached                4081828       4081828       4081828       4081828
- MEMORY| Slab                  1726116       1726116       1726116       1726116
- MEMORY| SReclaimable           489972        489972        489972        489972
- MEMORY| MemLikelyFree      1487031236    1487031236    1487031236    1487031236
+ MEMORY| MemTotal           1584927748    1584927748    1584927748    1584927748
+ MEMORY| MemFree            1423575592    1423575592    1423575592    1423575592
+ MEMORY| Buffers                     0             0             0             0
+ MEMORY| Cached                8158568       8158568       8158568       8158568
+ MEMORY| Slab                  2925804       2925804       2925804       2925804
+ MEMORY| SReclaimable           596148        596148        596148        596148
+ MEMORY| MemLikelyFree      1418137024    1418137024    1418137024    1418137024
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -1500,20 +1483,20 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
                           5        0.260135E-01                 -67.554683670815
                           6        0.118021E-03                 -67.554877598369
                           7        0.128181E-04                 -67.554877603380
-                          8        0.181936E-07                 -67.554877603427
+                          8        0.181938E-07                 -67.554877603427
 
  Energy components [Hartree]           Total Energy ::          -67.554877603427
-                                        Band Energy ::          -13.729287472482
-                                     Kinetic Energy ::           22.695633375076
-                                   Potential Energy ::          -90.250510978503
+                                        Band Energy ::          -13.729287472481
+                                     Kinetic Energy ::           22.695633375075
+                                   Potential Energy ::          -90.250510978502
                                       Virial (-V/T) ::            3.976558375217
-                                        Core Energy ::         -116.183831773141
+                                        Core Energy ::         -116.183831773140
                                           XC Energy ::           -7.547865780042
-                                     Coulomb Energy ::           56.176819949757
-                       Total Pseudopotential Energy ::         -139.006961039896
-                       Local Pseudopotential Energy ::         -136.980230404954
+                                     Coulomb Energy ::           56.176819949756
+                       Total Pseudopotential Energy ::         -139.006961039895
+                       Local Pseudopotential Energy ::         -136.980230404953
                     Nonlocal Pseudopotential Energy ::           -2.026730634942
-                                        Confinement ::            1.274958916793
+                                        Confinement ::            1.274958916794
 
  Orbital energies  State     L     Occupation   Energy[a.u.]          Energy[eV]
 
@@ -1586,69 +1569,69 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
 
   Step     Update method      Time    Convergence         Total energy    Change
   ------------------------------------------------------------------------------
-     1 NoMix/Diag. 0.10E+00    0.2     1.23967232       -87.4961905117 -8.75E+01
-     2 Broy./Diag. 0.10E+00    0.3     0.04659586       -88.9829690473 -1.49E+00
-     3 Broy./Diag. 0.10E+00    0.3     0.28219123       -88.3810660416  6.02E-01
-     4 Broy./Diag. 0.10E+00    0.3     0.04760840       -87.0138495186  1.37E+00
-     5 Broy./Diag. 0.10E+00    0.3     0.11374512       -87.2004090681 -1.87E-01
-     6 Broy./Diag. 0.10E+00    0.3     0.04999365       -86.9548721665  2.46E-01
-     7 Broy./Diag. 0.10E+00    0.3     0.00840584       -87.1970423936 -2.42E-01
-     8 Broy./Diag. 0.10E+00    0.3     0.01674986       -87.1337336501  6.33E-02
-     9 Broy./Diag. 0.10E+00    0.3     0.00419859       -87.1558058123 -2.21E-02
-    10 Broy./Diag. 0.10E+00    0.3     0.00365567       -87.1447917220  1.10E-02
-    11 Broy./Diag. 0.10E+00    0.3     0.00673695       -87.1685273167 -2.37E-02
-    12 Broy./Diag. 0.10E+00    0.3     0.00093904       -87.1734752020 -4.95E-03
-    13 Broy./Diag. 0.10E+00    0.3     0.00844050       -87.1797330640 -6.26E-03
-    14 Broy./Diag. 0.10E+00    0.3     0.00013672       -87.1824626949 -2.73E-03
-    15 Broy./Diag. 0.10E+00    0.3     0.00182255       -87.1774647537  5.00E-03
-    16 Broy./Diag. 0.10E+00    0.3     0.00031749       -87.1768987817  5.66E-04
-    17 Broy./Diag. 0.10E+00    0.3     0.00124993       -87.1774037560 -5.05E-04
-    18 Broy./Diag. 0.10E+00    0.3     0.00171811       -87.1783380545 -9.34E-04
-    19 Broy./Diag. 0.10E+00    0.3     0.00073839       -87.1787718790 -4.34E-04
-    20 Broy./Diag. 0.10E+00    0.3     0.00071499       -87.1788489636 -7.71E-05
-    21 Broy./Diag. 0.10E+00    0.3     0.00061477       -87.1789604404 -1.11E-04
-    22 Broy./Diag. 0.10E+00    0.3     0.00031890       -87.1788324364  1.28E-04
-    23 Broy./Diag. 0.10E+00    0.3     0.00015335       -87.1785542186  2.78E-04
-    24 Broy./Diag. 0.10E+00    0.3     0.00006855       -87.1785704874 -1.63E-05
-    25 Broy./Diag. 0.10E+00    0.3     0.00012833       -87.1788052634 -2.35E-04
-    26 Broy./Diag. 0.10E+00    0.3     0.00005014       -87.1789043725 -9.91E-05
-    27 Broy./Diag. 0.10E+00    0.3     0.00015031       -87.1787764022  1.28E-04
-    28 Broy./Diag. 0.10E+00    0.3     0.00006784       -87.1787727975  3.60E-06
-    29 Broy./Diag. 0.10E+00    0.3     0.00018568       -87.1787981598 -2.54E-05
-    30 Broy./Diag. 0.10E+00    0.3     0.00000798       -87.1788480125 -4.99E-05
-    31 Broy./Diag. 0.10E+00    0.3     0.00002709       -87.1789240026 -7.60E-05
-    32 Broy./Diag. 0.10E+00    0.3     0.00001301       -87.1789565521 -3.25E-05
-    33 Broy./Diag. 0.10E+00    0.3     0.00002852       -87.1789884356 -3.19E-05
-    34 Broy./Diag. 0.10E+00    0.3     0.00001377       -87.1790301387 -4.17E-05
-    35 Broy./Diag. 0.10E+00    0.3     0.00001678       -87.1789942862  3.59E-05
-    36 Broy./Diag. 0.10E+00    0.3     0.00001729       -87.1789686257  2.57E-05
-    37 Broy./Diag. 0.10E+00    0.3     0.00001088       -87.1789773413 -8.72E-06
-    38 Broy./Diag. 0.10E+00    0.3     0.00001060       -87.1789907362 -1.34E-05
-    39 Broy./Diag. 0.10E+00    0.3     0.00000447       -87.1789978195 -7.08E-06
-    40 Broy./Diag. 0.10E+00    0.3     0.00001066       -87.1789932375  4.58E-06
-    41 Broy./Diag. 0.10E+00    0.3     0.00000141       -87.1789921253  1.11E-06
-    42 Broy./Diag. 0.10E+00    0.3     0.00000477       -87.1789895671  2.56E-06
-    43 Broy./Diag. 0.10E+00    0.3     0.00000161       -87.1789896025 -3.54E-08
-    44 Broy./Diag. 0.10E+00    0.3     0.00000532       -87.1789895953  7.22E-09
-    45 Broy./Diag. 0.10E+00    0.3     0.00000164       -87.1789893054  2.90E-07
-    46 Broy./Diag. 0.10E+00    0.3     0.00000664       -87.1789902519 -9.47E-07
-    47 Broy./Diag. 0.10E+00    0.3     0.00000065       -87.1789934264 -3.17E-06
-    48 Broy./Diag. 0.10E+00    0.3     0.00000110       -87.1789932816  1.45E-07
-    49 Broy./Diag. 0.10E+00    0.3     0.00000043       -87.1789929792  3.02E-07
-    50 Broy./Diag. 0.10E+00    0.3     0.00000165       -87.1789931885 -2.09E-07
-    51 Broy./Diag. 0.10E+00    0.3     0.00000014       -87.1789933689 -1.80E-07
-    52 Broy./Diag. 0.10E+00    0.3     0.00000052       -87.1789932766  9.23E-08
-    53 Broy./Diag. 0.10E+00    0.3     0.00000002       -87.1789931248  1.52E-07
-    54 Broy./Diag. 0.10E+00    0.3     0.00000016       -87.1789931765 -5.17E-08
-    55 Broy./Diag. 0.10E+00    0.3     5.1073E-09       -87.1789931777 -1.26E-09
-    56 Broy./Diag. 0.10E+00    0.3     0.00000002       -87.1789931737  4.08E-09
-    57 Broy./Diag. 0.10E+00    0.3     2.0549E-09       -87.1789931722  1.49E-09
-    58 Broy./Diag. 0.10E+00    0.3     0.00000001       -87.1789931660  6.17E-09
-    59 Broy./Diag. 0.10E+00    0.3     2.1326E-09       -87.1789931678 -1.84E-09
-    60 Broy./Diag. 0.10E+00    0.3     8.0017E-09       -87.1789931665  1.31E-09
-    61 Broy./Diag. 0.10E+00    0.3     1.4164E-09       -87.1789931637  2.83E-09
-    62 Broy./Diag. 0.10E+00    0.3     2.0854E-09       -87.1789931662 -2.49E-09
-    63 Broy./Diag. 0.10E+00    0.3     3.7896E-10       -87.1789931678 -1.63E-09
+     1 NoMix/Diag. 0.10E+00    0.7     1.23967232       -87.4961905117 -8.75E+01
+     2 Broy./Diag. 0.10E+00    0.7     0.04659586       -88.9829690473 -1.49E+00
+     3 Broy./Diag. 0.10E+00    0.7     0.28219123       -88.3810660416  6.02E-01
+     4 Broy./Diag. 0.10E+00    0.7     0.04760840       -87.0138495186  1.37E+00
+     5 Broy./Diag. 0.10E+00    0.7     0.11374512       -87.2004090681 -1.87E-01
+     6 Broy./Diag. 0.10E+00    0.7     0.04999365       -86.9548721665  2.46E-01
+     7 Broy./Diag. 0.10E+00    0.7     0.00840584       -87.1970423936 -2.42E-01
+     8 Broy./Diag. 0.10E+00    0.6     0.01674986       -87.1337336501  6.33E-02
+     9 Broy./Diag. 0.10E+00    0.6     0.00419859       -87.1558058123 -2.21E-02
+    10 Broy./Diag. 0.10E+00    0.7     0.00365567       -87.1447917220  1.10E-02
+    11 Broy./Diag. 0.10E+00    0.6     0.00673695       -87.1685273167 -2.37E-02
+    12 Broy./Diag. 0.10E+00    0.7     0.00093904       -87.1734752020 -4.95E-03
+    13 Broy./Diag. 0.10E+00    0.7     0.00844050       -87.1797330640 -6.26E-03
+    14 Broy./Diag. 0.10E+00    0.6     0.00013672       -87.1824626949 -2.73E-03
+    15 Broy./Diag. 0.10E+00    0.6     0.00182255       -87.1774647537  5.00E-03
+    16 Broy./Diag. 0.10E+00    0.6     0.00031749       -87.1768987817  5.66E-04
+    17 Broy./Diag. 0.10E+00    0.7     0.00124993       -87.1774037560 -5.05E-04
+    18 Broy./Diag. 0.10E+00    0.6     0.00171811       -87.1783380545 -9.34E-04
+    19 Broy./Diag. 0.10E+00    0.6     0.00073839       -87.1787718790 -4.34E-04
+    20 Broy./Diag. 0.10E+00    0.7     0.00071499       -87.1788489636 -7.71E-05
+    21 Broy./Diag. 0.10E+00    0.7     0.00061477       -87.1789604404 -1.11E-04
+    22 Broy./Diag. 0.10E+00    0.7     0.00031890       -87.1788324364  1.28E-04
+    23 Broy./Diag. 0.10E+00    0.7     0.00015335       -87.1785542186  2.78E-04
+    24 Broy./Diag. 0.10E+00    0.7     0.00006855       -87.1785704874 -1.63E-05
+    25 Broy./Diag. 0.10E+00    0.7     0.00012833       -87.1788052634 -2.35E-04
+    26 Broy./Diag. 0.10E+00    0.7     0.00005014       -87.1789043725 -9.91E-05
+    27 Broy./Diag. 0.10E+00    0.7     0.00015031       -87.1787764023  1.28E-04
+    28 Broy./Diag. 0.10E+00    0.7     0.00006784       -87.1787727975  3.60E-06
+    29 Broy./Diag. 0.10E+00    0.7     0.00018568       -87.1787981598 -2.54E-05
+    30 Broy./Diag. 0.10E+00    0.7     0.00000798       -87.1788480125 -4.99E-05
+    31 Broy./Diag. 0.10E+00    0.7     0.00002709       -87.1789240026 -7.60E-05
+    32 Broy./Diag. 0.10E+00    0.7     0.00001301       -87.1789565521 -3.25E-05
+    33 Broy./Diag. 0.10E+00    0.7     0.00002852       -87.1789884356 -3.19E-05
+    34 Broy./Diag. 0.10E+00    0.7     0.00001377       -87.1790301387 -4.17E-05
+    35 Broy./Diag. 0.10E+00    0.7     0.00001678       -87.1789942862  3.59E-05
+    36 Broy./Diag. 0.10E+00    0.7     0.00001729       -87.1789686257  2.57E-05
+    37 Broy./Diag. 0.10E+00    0.7     0.00001088       -87.1789773413 -8.72E-06
+    38 Broy./Diag. 0.10E+00    0.6     0.00001060       -87.1789907362 -1.34E-05
+    39 Broy./Diag. 0.10E+00    0.6     0.00000447       -87.1789978194 -7.08E-06
+    40 Broy./Diag. 0.10E+00    0.7     0.00001066       -87.1789932375  4.58E-06
+    41 Broy./Diag. 0.10E+00    0.6     0.00000141       -87.1789921253  1.11E-06
+    42 Broy./Diag. 0.10E+00    0.7     0.00000477       -87.1789895671  2.56E-06
+    43 Broy./Diag. 0.10E+00    0.6     0.00000161       -87.1789896025 -3.54E-08
+    44 Broy./Diag. 0.10E+00    0.7     0.00000532       -87.1789895953  7.21E-09
+    45 Broy./Diag. 0.10E+00    0.7     0.00000164       -87.1789893054  2.90E-07
+    46 Broy./Diag. 0.10E+00    0.7     0.00000664       -87.1789902519 -9.47E-07
+    47 Broy./Diag. 0.10E+00    0.7     0.00000065       -87.1789934264 -3.17E-06
+    48 Broy./Diag. 0.10E+00    0.7     0.00000110       -87.1789932816  1.45E-07
+    49 Broy./Diag. 0.10E+00    0.6     0.00000043       -87.1789929792  3.02E-07
+    50 Broy./Diag. 0.10E+00    0.6     0.00000165       -87.1789931885 -2.09E-07
+    51 Broy./Diag. 0.10E+00    0.6     0.00000014       -87.1789933689 -1.80E-07
+    52 Broy./Diag. 0.10E+00    0.6     0.00000052       -87.1789932766  9.23E-08
+    53 Broy./Diag. 0.10E+00    0.6     0.00000002       -87.1789931248  1.52E-07
+    54 Broy./Diag. 0.10E+00    0.6     0.00000016       -87.1789931765 -5.17E-08
+    55 Broy./Diag. 0.10E+00    0.6     5.1050E-09       -87.1789931777 -1.26E-09
+    56 Broy./Diag. 0.10E+00    0.7     0.00000002       -87.1789931737  4.08E-09
+    57 Broy./Diag. 0.10E+00    0.7     2.0525E-09       -87.1789931722  1.49E-09
+    58 Broy./Diag. 0.10E+00    0.7     0.00000001       -87.1789931660  6.17E-09
+    59 Broy./Diag. 0.10E+00    0.7     2.1315E-09       -87.1789931678 -1.84E-09
+    60 Broy./Diag. 0.10E+00    0.7     7.9949E-09       -87.1789931665  1.31E-09
+    61 Broy./Diag. 0.10E+00    0.7     1.4231E-09       -87.1789931637  2.83E-09
+    62 Broy./Diag. 0.10E+00    0.7     2.0766E-09       -87.1789931662 -2.50E-09
+    63 Broy./Diag. 0.10E+00    0.7     3.7955E-10       -87.1789931678 -1.63E-09
 
   *** SCF run converged in    63 steps ***
 
@@ -1662,14 +1645,14 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
 
   Overlap energy of the core charge distribution:               0.00000000006329
   Self energy of the core charge distribution:               -168.40788937088979
-  Core Hamiltonian energy:                                     37.96083403364305
-  Hartree energy:                                              55.33394899252585
-  Exchange-correlation energy:                                -12.06588682316617
+  Core Hamiltonian energy:                                     37.96083403364070
+  Hartree energy:                                              55.33394899252420
+  Exchange-correlation energy:                                -12.06588682316563
 
   GAPW| Exc from hard and soft atomic rho1:                     0.00000000000000
   GAPW| local Eh = 1 center integrals:                          0.00000000000000
 
-  Total energy:                                               -87.17899316782379
+  Total energy:                                               -87.17899316782722
 
  !-----------------------------------------------------------------------------!
                      Mulliken Population Analysis
@@ -1719,7 +1702,7 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  Input: Analytic continuation                                         NEVANLINNA
  Input: Filter threshold for sparse tensor operations                    1.0E-08
  Input: Apply Hedin shift                                                      F
- Detected: Available memory per MPI process                             153.6 GB
+ Detected: Available memory per MPI process                             136.7 GB
  
  Input: RI-RS Tikhonov regularization                                   1.00E-04
  Input: GW flavour                                                          G0W0
@@ -1741,7 +1724,7 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  Lattice sum size for 2D V(q=0) body:                                          3
  
  AUTO_RI| Number of automatic RI functions for χ, ε, W:                      578
- AUTO_RI| Total RI basis optimization time:                                1.1 s
+ AUTO_RI| Total RI basis optimization time:                                2.2 s
   
  K-point mesh for χ, ε, W                                             16  16   1
  Radius of atomic orbitals                                                14.9 Å
@@ -1749,8 +1732,8 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  Number of cells for 3c integrals                                            333
  Number of cell pairs for 3c integrals                                     59789
  
- Detected: Available memory per MPI process                             153.6 GB
- Used memory per MPI process before GW run                                1.1 GB
+ Detected: Available memory per MPI process                             136.7 GB
+ Used memory per MPI process before GW run                                0.9 GB
  Memory of three-center integrals                                      8466.7 GB
  
  SCF fundamental band gap (eV)                                              1.45
@@ -1768,45 +1751,45 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  Started RI-RS grid optimization
  RI-RS grid maximum evaluations (MAX_ITER):                                   20
  RI-RS grid initial normalized error                          5.030888776322E-03
- RI-RS grid eval  1 / 20,   3C error: 5.0E-03             Exec. time:     38.4 s
- RI-RS grid eval  2 / 20,   3C error: 4.3E-03             Exec. time:     41.1 s
- RI-RS grid eval  3 / 20,   3C error: 1.8E-03             Exec. time:     42.0 s
- RI-RS grid eval  4 / 20,   3C error: 6.1E-04             Exec. time:     41.1 s
- RI-RS grid eval  5 / 20,   3C error: 2.7E-04             Exec. time:     41.0 s
- RI-RS grid eval  6 / 20,   3C error: 1.6E-04             Exec. time:     41.9 s
- RI-RS grid eval  7 / 20,   3C error: 8.2E-05             Exec. time:     40.9 s
- RI-RS grid eval  8 / 20,   3C error: 4.3E-05             Exec. time:     41.9 s
- RI-RS grid eval  9 / 20,   3C error: 2.3E-05             Exec. time:     39.8 s
- RI-RS grid eval 10 / 20,   3C error: 1.2E-05             Exec. time:     43.6 s
- RI-RS grid eval 11 / 20,   3C error: 6.8E-06             Exec. time:     44.2 s
- RI-RS grid eval 12 / 20,   3C error: 4.0E-06             Exec. time:     44.0 s
- RI-RS grid eval 13 / 20,   3C error: 2.7E-06             Exec. time:     44.0 s
- RI-RS grid eval 14 / 20,   3C error: 1.8E-06             Exec. time:     42.5 s
- RI-RS grid eval 15 / 20,   3C error: 1.5E-06             Exec. time:     41.4 s
- RI-RS grid eval 16 / 20,   3C error: 1.2E-06             Exec. time:     43.4 s
- RI-RS grid eval 17 / 20,   3C error: 1.0E-06             Exec. time:     35.7 s
- RI-RS grid eval 18 / 20,   3C error: 8.3E-07             Exec. time:     36.5 s
- RI-RS grid eval 19 / 20,   3C error: 7.3E-07             Exec. time:     37.0 s
- RI-RS grid eval 20 / 20,   3C error: 6.4E-07             Exec. time:     37.0 s
+ RI-RS grid eval  1 / 20,   3C error: 5.0E-03             Exec. time:     58.7 s
+ RI-RS grid eval  2 / 20,   3C error: 4.3E-03             Exec. time:     63.9 s
+ RI-RS grid eval  3 / 20,   3C error: 1.8E-03             Exec. time:     63.5 s
+ RI-RS grid eval  4 / 20,   3C error: 6.1E-04             Exec. time:     65.2 s
+ RI-RS grid eval  5 / 20,   3C error: 2.7E-04             Exec. time:     64.7 s
+ RI-RS grid eval  6 / 20,   3C error: 1.6E-04             Exec. time:     63.7 s
+ RI-RS grid eval  7 / 20,   3C error: 8.2E-05             Exec. time:     61.8 s
+ RI-RS grid eval  8 / 20,   3C error: 4.3E-05             Exec. time:     61.7 s
+ RI-RS grid eval  9 / 20,   3C error: 2.3E-05             Exec. time:     61.3 s
+ RI-RS grid eval 10 / 20,   3C error: 1.2E-05             Exec. time:     60.1 s
+ RI-RS grid eval 11 / 20,   3C error: 6.8E-06             Exec. time:     59.7 s
+ RI-RS grid eval 12 / 20,   3C error: 4.0E-06             Exec. time:     60.4 s
+ RI-RS grid eval 13 / 20,   3C error: 2.7E-06             Exec. time:     60.6 s
+ RI-RS grid eval 14 / 20,   3C error: 1.8E-06             Exec. time:     61.6 s
+ RI-RS grid eval 15 / 20,   3C error: 1.5E-06             Exec. time:     60.5 s
+ RI-RS grid eval 16 / 20,   3C error: 1.2E-06             Exec. time:     63.1 s
+ RI-RS grid eval 17 / 20,   3C error: 1.0E-06             Exec. time:     63.2 s
+ RI-RS grid eval 18 / 20,   3C error: 8.3E-07             Exec. time:     63.0 s
+ RI-RS grid eval 19 / 20,   3C error: 7.3E-07             Exec. time:     61.8 s
+ RI-RS grid eval 20 / 20,   3C error: 6.4E-07             Exec. time:     63.2 s
  Normalized 3C error:                                                    6.4E-07
  Maximum absolute 3C error:                                              2.7E-03
  Total grid points used for RI-RS:                                          1750
- RI-RS grid optimization completed, Exec. time:                          895.1 s
+ RI-RS grid optimization completed, Exec. time:                         1374.8 s
  RI-RS: Compute Z_lP(k); required: D_ll'^R and d_lP^R
  RI-RS D_ll'^R cells R:                                                      235
- D_ll'^R Cell-image pairs            5 / 4225   0.1 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs           13 / 4225   0.3 %      Total time:     0.1 s
- D_ll'^R Cell-image pairs           43 / 4225   1.0 %      Total time:     0.1 s
- D_ll'^R Cell-image pairs          127 / 4225   3.0 %      Total time:     0.1 s
- D_ll'^R Cell-image pairs          423 / 4225  10.0 %      Total time:     0.3 s
- D_ll'^R Cell-image pairs         1268 / 4225  30.0 %      Total time:     0.8 s
- D_ll'^R Cell-image pairs         2535 / 4225  60.0 %      Total time:     1.6 s
- D_ll'^R Cell-image pairs         3803 / 4225  90.0 %      Total time:     2.3 s
- D_ll'^R Cell-image pairs         4225 / 4225 100.0 %      Total time:     2.5 s
+ D_ll'^R Cell-image pairs            5 / 4225   0.1 %      Total time:     0.3 s
+ D_ll'^R Cell-image pairs           13 / 4225   0.3 %      Total time:     0.3 s
+ D_ll'^R Cell-image pairs           43 / 4225   1.0 %      Total time:     0.4 s
+ D_ll'^R Cell-image pairs          127 / 4225   3.0 %      Total time:     0.5 s
+ D_ll'^R Cell-image pairs          423 / 4225  10.0 %      Total time:     0.7 s
+ D_ll'^R Cell-image pairs         1268 / 4225  30.0 %      Total time:     1.6 s
+ D_ll'^R Cell-image pairs         2535 / 4225  60.0 %      Total time:     3.1 s
+ D_ll'^R Cell-image pairs         3803 / 4225  90.0 %      Total time:     4.4 s
+ D_ll'^R Cell-image pairs         4225 / 4225 100.0 %      Total time:     4.8 s
  After distribution of D_ll'^R:
- Available memory per MPI process                                       192.4 GB
- Used memory per MPI process                                              1.9 GB
- Used memory of the node per MPI process                                 10.3 GB
+ Available memory per MPI process                                       185.1 GB
+ Used memory per MPI process                                              1.7 GB
+ Used memory of the node per MPI process                                 17.8 GB
  Periodic RI-RS automatic R_cut^(lP):                                     24.7 Å
  RI-RS d_lP^R cells R:                                                       239
  d_lP estimated quadrature products                                      1.5E+14
@@ -1818,7 +1801,7 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  d_lP integration threshold                                              1.0E-08
  d_lP largest AO exponent [bohr^-2]                                        2.545
  d_lP uniform spacing [bohr]                                               0.412
- d_lP PSS-aware rank headroom:                                          192.4 GB
+ d_lP PSS-aware rank headroom:                                          185.2 GB
  d_lP groups of l rows:                                                        1
  d_lP memory group size:                                                       1
  d_lP independent integration groups:                                          8
@@ -1826,100 +1809,100 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  d_lP existing output storage:                                            0.2 GB
  d_lP additional memory budget:                                           2.9 GB
  d_lP quadrature: evaluating AO image values
- d_lP AO image values, rank 0 time:                                        0.7 s
- d_lP Integration batch done         5 / 4485   0.1 %      Total time:     1.3 s
- d_lP Integration batch done        14 / 4485   0.3 %      Total time:     1.3 s
- d_lP Integration batch done        45 / 4485   1.0 %      Total time:     1.3 s
- d_lP Integration batch done       135 / 4485   3.0 %      Total time:     1.4 s
- d_lP Integration batch done       449 / 4485  10.0 %      Total time:     1.7 s
- d_lP Integration batch done      1346 / 4485  30.0 %      Total time:     9.3 s
- d_lP Integration batch done      2691 / 4485  60.0 %      Total time:   114.1 s
- d_lP Integration batch done      4037 / 4485  90.0 %      Total time:   140.1 s
- d_lP Integration batch done      4485 / 4485 100.0 %      Total time:   140.4 s
+ d_lP AO image values, rank 0 time:                                        0.9 s
+ d_lP Integration batch done         5 / 4485   0.1 %      Total time:     2.5 s
+ d_lP Integration batch done        14 / 4485   0.3 %      Total time:     2.5 s
+ d_lP Integration batch done        45 / 4485   1.0 %      Total time:     2.6 s
+ d_lP Integration batch done       135 / 4485   3.0 %      Total time:     2.6 s
+ d_lP Integration batch done       449 / 4485  10.0 %      Total time:     3.3 s
+ d_lP Integration batch done      1346 / 4485  30.0 %      Total time:    17.2 s
+ d_lP Integration batch done      2691 / 4485  60.0 %      Total time:   177.8 s
+ d_lP Integration batch done      4037 / 4485  90.0 %      Total time:   222.0 s
+ d_lP Integration batch done      4485 / 4485 100.0 %      Total time:   222.7 s
  Potential evaluations V_P^R(r_g) (point, atom image):                   1.3E+07
  d_lP products f_l(r_g)^2 V_P^R(r_g):                                    6.2E+13
  f_l(r) = SUM_(μ,R) ϕ_μ^R(r_l) ϕ_μ^R(r)
  d_lP^R = SUM_g w_g f_l(r_g)^2 V_P^R(r_g)
- d_lP completed numerical integration, Exec. time:                       142.8 s
+ d_lP completed numerical integration, Exec. time:                       224.8 s
  After RI-RS d_lP computation
- Available memory per MPI process                                       187.5 GB
- Used memory per MPI process                                              2.1 GB
- Used memory of the node per MPI process                                 15.2 GB
- Z_lP(q) q-point                   1 / 16   6.2 %          Total time:     0.2 s
- Z_lP(q) q-point                   2 / 16  12.5 %          Total time:     0.4 s
- Z_lP(q) q-point                   5 / 16  31.2 %          Total time:     1.0 s
- Z_lP(q) q-point                  10 / 16  62.5 %          Total time:     2.0 s
- Z_lP(q) q-point                  15 / 16  93.8 %          Total time:     3.0 s
- Z_lP(q) q-point                  16 / 16 100.0 %          Total time:     3.2 s
- Completed computing Z_lP(q), Exec. time:                                149.5 s
+ Available memory per MPI process                                       182.5 GB
+ Used memory per MPI process                                              2.0 GB
+ Used memory of the node per MPI process                                 20.4 GB
+ Z_lP(q) q-point                   1 / 16   6.2 %          Total time:     0.4 s
+ Z_lP(q) q-point                   2 / 16  12.5 %          Total time:     0.8 s
+ Z_lP(q) q-point                   5 / 16  31.2 %          Total time:     1.9 s
+ Z_lP(q) q-point                  10 / 16  62.5 %          Total time:     3.7 s
+ Z_lP(q) q-point                  15 / 16  93.8 %          Total time:     5.4 s
+ Z_lP(q) q-point                  16 / 16 100.0 %          Total time:     5.8 s
+ Completed computing Z_lP(q), Exec. time:                                237.2 s
  Number of angular points for the Γ-point correction of W:                   128
  GW Gamma response: 2 k group(s) of 4 MPI rank(s)
  GW χ projection q points per rank and exchange: 21
 
  GW χ(iτ): 30 time points split over 4 groups of 2 MPI ranks
  GW χ(iτ): progress of one group, counted in k points of G and q points of χ
- χ(iτ) progress of group            42 / 5120   0.8 %      Total time:     0.1 s
- χ(iτ) progress of group            84 / 5120   1.6 %      Total time:     0.3 s
- χ(iτ) progress of group           168 / 5120   3.3 %      Total time:     0.5 s
- χ(iτ) progress of group           512 / 5120  10.0 %      Total time:     2.1 s
- χ(iτ) progress of group          1536 / 5120  30.0 %      Total time:    11.6 s
- χ(iτ) progress of group          3072 / 5120  60.0 %      Total time:    23.7 s
- χ(iτ) progress of group          4648 / 5120  90.8 %      Total time:    37.6 s
- χ(iτ) progress of group          5120 / 5120 100.0 %      Total time:    41.5 s
+ χ(iτ) progress of group            42 / 5120   0.8 %      Total time:     0.7 s
+ χ(iτ) progress of group            84 / 5120   1.6 %      Total time:     1.1 s
+ χ(iτ) progress of group           168 / 5120   3.3 %      Total time:     1.9 s
+ χ(iτ) progress of group           512 / 5120  10.0 %      Total time:     5.7 s
+ χ(iτ) progress of group          1536 / 5120  30.0 %      Total time:    27.1 s
+ χ(iτ) progress of group          3072 / 5120  60.0 %      Total time:    53.6 s
+ χ(iτ) progress of group          4648 / 5120  90.8 %      Total time:    83.4 s
+ χ(iτ) progress of group          5120 / 5120 100.0 %      Total time:    92.5 s
 
- GW W(iω) point   1 / 30                              Exec. time:          1.4 s
- GW W(iω) point   2 / 30                              Exec. time:          1.4 s
- GW W(iω) point   3 / 30                              Exec. time:          1.3 s
- GW W(iω) point   4 / 30                              Exec. time:          1.3 s
- GW W(iω) point   5 / 30                              Exec. time:          1.3 s
- GW W(iω) point   6 / 30                              Exec. time:          1.3 s
- GW W(iω) point   7 / 30                              Exec. time:          1.3 s
- GW W(iω) point   8 / 30                              Exec. time:          1.3 s
- GW W(iω) point   9 / 30                              Exec. time:          1.3 s
- GW W(iω) point  10 / 30                              Exec. time:          1.3 s
- GW W(iω) point  11 / 30                              Exec. time:          1.4 s
- GW W(iω) point  12 / 30                              Exec. time:          1.3 s
- GW W(iω) point  13 / 30                              Exec. time:          1.3 s
- GW W(iω) point  14 / 30                              Exec. time:          1.3 s
- GW W(iω) point  15 / 30                              Exec. time:          1.4 s
- GW W(iω) point  16 / 30                              Exec. time:          1.3 s
- GW W(iω) point  17 / 30                              Exec. time:          1.4 s
- GW W(iω) point  18 / 30                              Exec. time:          1.4 s
- GW W(iω) point  19 / 30                              Exec. time:          1.4 s
- GW W(iω) point  20 / 30                              Exec. time:          1.4 s
- GW W(iω) point  21 / 30                              Exec. time:          1.4 s
- GW W(iω) point  22 / 30                              Exec. time:          1.3 s
- GW W(iω) point  23 / 30                              Exec. time:          1.3 s
- GW W(iω) point  24 / 30                              Exec. time:          1.3 s
- GW W(iω) point  25 / 30                              Exec. time:          1.4 s
- GW W(iω) point  26 / 30                              Exec. time:          1.4 s
- GW W(iω) point  27 / 30                              Exec. time:          1.4 s
- GW W(iω) point  28 / 30                              Exec. time:          1.4 s
- GW W(iω) point  29 / 30                              Exec. time:          1.4 s
- GW W(iω) point  30 / 30                              Exec. time:          1.4 s
+ GW W(iω) point   1 / 30                              Exec. time:          2.1 s
+ GW W(iω) point   2 / 30                              Exec. time:          2.1 s
+ GW W(iω) point   3 / 30                              Exec. time:          2.0 s
+ GW W(iω) point   4 / 30                              Exec. time:          2.0 s
+ GW W(iω) point   5 / 30                              Exec. time:          2.0 s
+ GW W(iω) point   6 / 30                              Exec. time:          2.0 s
+ GW W(iω) point   7 / 30                              Exec. time:          2.0 s
+ GW W(iω) point   8 / 30                              Exec. time:          2.0 s
+ GW W(iω) point   9 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  10 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  11 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  12 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  13 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  14 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  15 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  16 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  17 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  18 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  19 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  20 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  21 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  22 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  23 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  24 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  25 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  26 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  27 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  28 / 30                              Exec. time:          2.0 s
+ GW W(iω) point  29 / 30                              Exec. time:          2.1 s
+ GW W(iω) point  30 / 30                              Exec. time:          2.2 s
 
  GW Σ_c(iτ): 30 time points split over 4 groups of 2 MPI ranks
  GW Σ_c(iτ): progress of one group, counted in k points of G and Σ_c
- Σ_c(iτ) progress of group           42 / 10560   0.4 %    Total time:     4.4 s
- Σ_c(iτ) progress of group          126 / 10560   1.2 %    Total time:     4.5 s
- Σ_c(iτ) progress of group          340 / 10560   3.2 %    Total time:     6.1 s
- Σ_c(iτ) progress of group         1084 / 10560  10.3 %    Total time:    12.5 s
- Σ_c(iτ) progress of group         3192 / 10560  30.2 %    Total time:    36.7 s
- Σ_c(iτ) progress of group         6364 / 10560  60.3 %    Total time:    68.0 s
- Σ_c(iτ) progress of group         9580 / 10560  90.7 %    Total time:   100.6 s
- Σ_c(iτ) progress of group        10560 / 10560 100.0 %    Total time:   107.6 s
+ Σ_c(iτ) progress of group           42 / 10560   0.4 %    Total time:     7.5 s
+ Σ_c(iτ) progress of group          126 / 10560   1.2 %    Total time:     7.7 s
+ Σ_c(iτ) progress of group          340 / 10560   3.2 %    Total time:    10.1 s
+ Σ_c(iτ) progress of group         1084 / 10560  10.3 %    Total time:    20.6 s
+ Σ_c(iτ) progress of group         3192 / 10560  30.2 %    Total time:    62.6 s
+ Σ_c(iτ) progress of group         6364 / 10560  60.3 %    Total time:   122.7 s
+ Σ_c(iτ) progress of group         9580 / 10560  90.7 %    Total time:   187.1 s
+ Σ_c(iτ) progress of group        10560 / 10560 100.0 %    Total time:   201.7 s
 
  Starting GW Nevanlinna analytic continuation
- GW analytic continuation:  10 % (41 / 404)                Total time:     0.8 s
- GW analytic continuation:  20 % (81 / 404)                Total time:     1.6 s
- GW analytic continuation:  30 % (122 / 404)               Total time:     2.5 s
- GW analytic continuation:  40 % (162 / 404)               Total time:     3.3 s
- GW analytic continuation:  50 % (202 / 404)               Total time:     4.1 s
- GW analytic continuation:  60 % (243 / 404)               Total time:     4.9 s
- GW analytic continuation:  70 % (283 / 404)               Total time:     5.7 s
- GW analytic continuation:  80 % (324 / 404)               Total time:     6.5 s
- GW analytic continuation:  90 % (364 / 404)               Total time:     7.4 s
- GW analytic continuation: 100 % (404 / 404)               Total time:     8.2 s
+ GW analytic continuation:  10 % (41 / 404)                Total time:     1.2 s
+ GW analytic continuation:  20 % (81 / 404)                Total time:     2.4 s
+ GW analytic continuation:  30 % (122 / 404)               Total time:     3.7 s
+ GW analytic continuation:  40 % (162 / 404)               Total time:     4.8 s
+ GW analytic continuation:  50 % (202 / 404)               Total time:     6.0 s
+ GW analytic continuation:  60 % (243 / 404)               Total time:     7.1 s
+ GW analytic continuation:  70 % (283 / 404)               Total time:     8.3 s
+ GW analytic continuation:  80 % (324 / 404)               Total time:     9.5 s
+ GW analytic continuation:  90 % (364 / 404)               Total time:    10.7 s
+ GW analytic continuation: 100 % (404 / 404)               Total time:    11.8 s
 
  GW Nevanlinna, accuracy for 8 fit windows:
    Reliable levels                                        3300 / 70700     4.7 %
@@ -1956,7 +1939,7 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  G0W0+SOC indirect band gap (eV):                                          1.971
  G0W0+SOC direct band gap (eV):                                            1.971
 
- ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -87.178993165489956
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -87.178993165490752
 
  -------------------------------------------------------------------------------
  -                                                                             -
@@ -2001,43 +1984,43 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  -------------------------------------------------------------------------------
  ROUTINE                          CALLS           SELF TIME          TOTAL TIME
                                           AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
- library                          20713     0.000     0.000     3.947     4.127
- 3d_local                         18199     0.016     0.017     3.600     3.749
- 3d_l_bw_o_16_16_1                 6815     2.079     2.184     2.079     2.184
- 3d_l_fw_o_16_16_1                11384     1.505     1.550     1.505     1.550
- 2d_local                          1249     0.001     0.002     0.308     0.378
- 2d_l_bw_o_216_45_6                 455     0.178     0.323     0.178     0.323
- 2d_l_fw_o_216_45_6                 395     0.028     0.049     0.028     0.049
- 1d_local                          1249     0.001     0.001     0.037     0.038
- 1d_l_fw_o_45_1215                  395     0.024     0.025     0.024     0.025
- 1d_l_bw_o_45_1215                  455     0.011     0.012     0.011     0.012
- 2d_l_bw_o_120_25_3                  66     0.004     0.005     0.004     0.005
- register_2d_local                    8     0.000     0.000     0.002     0.002
- 2d_l_bw_o_72_15_2                   66     0.001     0.001     0.001     0.001
- 2d_l_fw_o_120_25_3                  67     0.001     0.001     0.001     0.001
+ library                          20713     0.000     0.000     6.667     7.097
+ 3d_local                         18199     0.030     0.032     6.316     6.733
+ 3d_l_fw_o_16_16_1                11384     3.161     3.397     3.161     3.397
+ 3d_l_bw_o_16_16_1                 6815     3.124     3.319     3.124     3.319
+ 2d_local                          1249     0.002     0.002     0.302     0.325
+ 2d_l_bw_o_216_45_6                 455     0.124     0.218     0.124     0.218
+ 2d_l_fw_o_216_45_6                 395     0.052     0.085     0.052     0.085
+ 1d_local                          1249     0.001     0.001     0.045     0.046
+ 1d_l_fw_o_45_1215                  395     0.022     0.023     0.022     0.023
+ 1d_l_bw_o_45_1215                  455     0.019     0.019     0.019     0.019
+ 2d_l_bw_o_120_25_3                  66     0.005     0.006     0.005     0.006
+ register_2d_local                    8     0.000     0.000     0.004     0.005
+ 2d_l_fw_o_120_25_3                  67     0.002     0.002     0.002     0.002
+ 2d_l_bw_o_72_15_2                   66     0.001     0.002     0.001     0.002
+ register_2d_l_fw_o_216_45_6          1     0.001     0.001     0.001     0.001
+ 2d_l_fw_o_72_15_2                   67     0.001     0.001     0.001     0.001
+ 2d_l_fw_o_40_9_1                    67     0.001     0.001     0.001     0.001
+ register_2d_l_fw_o_72_15_2           1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_72_15_2           1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_216_45_6          1     0.000     0.001     0.000     0.001
+ 2d_l_bw_o_40_9_1                    66     0.000     0.001     0.000     0.001
  1d_l_bw_o_25_378                    66     0.000     0.001     0.000     0.001
- 2d_l_fw_o_72_15_2                   67     0.000     0.000     0.000     0.000
- register_2d_l_fw_o_216_45_6          1     0.000     0.000     0.000     0.000
- 1d_l_fw_o_25_378                    67     0.000     0.000     0.000     0.000
- 2d_l_bw_o_40_9_1                    66     0.000     0.000     0.000     0.000
- 1d_l_bw_o_15_135                    66     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_25_378                    67     0.000     0.001     0.000     0.001
  register_2d_l_fw_o_120_25_3          1     0.000     0.000     0.000     0.000
  register_2d_l_fw_o_40_9_1            1     0.000     0.000     0.000     0.000
- 2d_l_fw_o_40_9_1                    67     0.000     0.000     0.000     0.000
  register_2d_l_bw_o_40_9_1            1     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_216_45_6          1     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_120_25_3          1     0.000     0.000     0.000     0.000
- register_2d_l_fw_o_72_15_2           1     0.000     0.000     0.000     0.000
- 1d_l_fw_o_15_135                    67     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_72_15_2           1     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_15_135                    66     0.000     0.000     0.000     0.000
  register_1d_local                    8     0.000     0.000     0.000     0.000
- 1d_l_fw_o_9_48                      67     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_15_135                    67     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_120_25_3          1     0.000     0.000     0.000     0.000
  1d_l_bw_o_9_48                      66     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_9_48                      67     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_45_1215           1     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_45_1215           1     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_15_135            1     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_25_378            1     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_25_378            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_25_378            1     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_15_135            1     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_9_48              1     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_9_48              1     0.000     0.000     0.000     0.000
@@ -2052,7 +2035,7 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  Host                                                  7          18          18
  -------------------------------------------------------------------------------
 
- MEMORY| Estimated peak process memory [MiB]                                4123
+ MEMORY| Estimated peak process memory [MiB]                                3842
 
  -------------------------------------------------------------------------------
  -                                                                             -
@@ -2063,7 +2046,7 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  ROUTINE             CALLS      AVE VOLUME [Bytes]
  MP_Group                7
  MP_Bcast            25981                 271010.
- MP_Allreduce        57194                 165348.
+ MP_Allreduce        57196                 165344.
  MP_Sync                 4
  MP_Alltoall         15547               24223710.
  MP_SendRecv          2352                 211194.
@@ -2203,43 +2186,44 @@ cpu-bind=MASK - lcn1508, task  7  7 [2966935]: mask |--------|--------|--------|
  -------------------------------------------------------------------------------
  SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
                                 MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
- CP2K                                 1  1.0    0.004    0.004 1741.222 1741.222
- qs_energies                          1  2.0    0.001    0.001 1741.149 1741.150
- qs_energies_properties               1  3.0    0.000    0.000 1720.162 1720.163
- post_scf_bandstructure               1  4.0    0.000    0.000 1720.162 1720.163
- run_gw                               1  5.0    0.000    0.000 1703.635 1703.638
- gw_calc_ri_rs_small_cell_full_       1  6.0    0.000    0.000 1701.005 1701.041
- prepare_ri_rs                        1  7.0    0.010    0.014 1431.420 1431.457
- optimize_ri_rs_grid                  1  8.0    0.000    0.000 1280.628 1280.666
- optimize_grid_coordinates            1  9.0   13.878   18.984  916.446  935.267
- evaluate_ri_rs_fit                  21 10.0    0.149    0.194  592.441  876.103
- evaluate_ri_rs_fit_ri_panels        21 11.0  538.835  806.022  538.835  806.022
- mp_sum_i                           452  9.9  310.076  567.674  310.076  567.674
- initialize_ri_rs_grid                1  9.0    0.000    0.000  304.456  304.494
- select_cholesky_grid_iatom           1 10.0    0.003    0.004  224.828  304.399
- select_cholesky_grid_points          1 11.0  220.474  299.081  223.970  303.255
- mp_bcast_dm                         66 10.0   79.625  158.978   79.625  158.978
- compute_Z_lP_q                       1  8.0    0.027    0.027  149.496  149.499
- compute_d_lP_R_numeric               1  9.0    0.011    0.011  142.779  142.779
- integrate_d_lP_R                     1 10.0    2.594    2.646  142.768  142.768
- compute_Sigma_c_and_QP               1  7.0    0.000    0.000  117.345  117.352
- compute_Sigma_c_from_W_PQ            1  8.0    5.239    5.557  109.153  109.161
- integrate_potentials              1922 11.0  100.192  101.405  100.192  101.405
- build_cluster_3c_int                 1  9.0   44.224   68.242   59.726   81.095
- compute_W0                           1  7.0    0.828    0.897   69.850   69.894
- self_energy_pairs_to_Bloch          17  9.0   50.473   54.046   54.876   58.126
- compute_chi                          1  7.0    3.817    4.006   45.968   46.021
- evaluate_ri_rs_fit_residual          1 11.0   25.622   37.834   26.039   37.834
- evaluate_rho_l_squared            4530 11.0   36.568   37.421   36.568   37.421
+ CP2K                                 1  1.0    0.011    0.028 3336.665 3336.665
+ qs_energies                          1  2.0    0.001    0.001 3336.338 3336.338
+ qs_energies_properties               1  3.0    0.000    0.000 3292.096 3292.096
+ post_scf_bandstructure               1  4.0    0.000    0.000 3292.095 3292.096
+ run_gw                               1  5.0    0.000    0.000 3259.861 3259.909
+ gw_calc_ri_rs_small_cell_full_       1  6.0    0.000    0.000 3254.184 3254.297
+ prepare_ri_rs                        1  7.0    0.342    0.474 2761.091 2761.205
+ optimize_ri_rs_grid                  1  8.0    0.000    0.000 2521.648 2521.752
+ optimize_grid_coordinates            1  9.0   19.245   26.474 1407.816 1436.311
+ evaluate_ri_rs_fit                  21 10.0    1.405    1.961  899.799 1348.365
+ evaluate_ri_rs_fit_ri_panels        21 11.0  801.805 1224.052  801.805 1224.052
+ initialize_ri_rs_grid                1  9.0    0.008    0.011 1021.386 1021.489
+ select_cholesky_grid_iatom           1 10.0    0.098    0.135  726.513 1021.193
+ select_cholesky_grid_points          1 11.0  699.421  999.136  724.859 1019.041
+ mp_sum_i                           452  9.9  488.753  889.262  488.753  889.262
+ mp_bcast_dm                         66 10.0  294.701  562.494  294.701  562.494
+ compute_Z_lP_q                       1  8.0    0.142    0.150  237.115  237.226
+ compute_d_lP_R_numeric               1  9.0    0.048    0.052  224.876  224.879
+ integrate_d_lP_R                     1 10.0    4.639    4.702  224.827  224.828
+ compute_Sigma_c_and_QP               1  7.0    0.000    0.000  215.974  215.988
+ compute_Sigma_c_from_W_PQ            1  8.0    9.646   10.468  204.158  204.166
+ integrate_potentials              1922 11.0  144.261  146.341  144.261  146.341
+ mp_sum_dv                        18943 11.3   53.977  132.980   53.977  132.980
+ build_cluster_3c_int                 1  9.0   68.468  100.039   92.447  125.567
+ self_energy_pairs_to_Bloch          17  9.0   88.674   95.678  101.778  109.575
+ compute_chi                          1  7.0   11.114   12.269  109.072  109.184
+ compute_W0                           1  7.0    1.501    1.725  101.266  101.362
+ evaluate_rho_l_squared            4530 11.0   70.841   72.344   70.841   72.344
+ evaluate_ri_rs_fit_residual          1 11.0   42.847   66.822   44.367   66.822
  -------------------------------------------------------------------------------
 
  The number of warnings for this run is : 0
  
  -------------------------------------------------------------------------------
-  **** **** ******  **  PROGRAM ENDED AT                 2026-12-02 12:59:26.355
- ***** ** ***  *** **   PROGRAM RAN ON                                   lcn1508
- **    ****   ******    PROGRAM RAN BY                                   hpchota
- ***** **    ** ** **   PROGRAM PROCESS ID                               2966928
-  **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-nniap/hpchota/gw_ben
-                                           chmark_2d_20261201/inputs/2D_MoSe2__a
-                                           ug_TZ2__gapw__ri4rs10_k16
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-03 19:14:20.957
+ ***** ** ***  *** **   PROGRAM RAN ON                                    cge003
+ **    ****   ******    PROGRAM RAN BY                                  tahmas41
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2739911
+  **** **  *******  **  PROGRAM STOPPED IN /bigdata/casus/fwuk/tahmas41/gw_bench
+                                           mark_2d_20261201/2D_MoSe2__aug_TZ2__g
+                                           apw__ri4rs10_k16
