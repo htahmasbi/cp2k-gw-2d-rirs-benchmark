@@ -9,7 +9,8 @@ high-throughput G0W0 screening of 2D materials.
 - All 120 cases (6 materials x 5 basis sets x GPW/GAPW x 2 RI-RS/k settings) completed on ROSI.
 - **GPW vs GAPW:** gaps agree within 2 meV, so GPW (cheaper, simpler) is used.
 - **RI-RS and k-mesh:** with aug-TZVP tier-1, `RI_AO_RATIO 3 / RS_AO_RATIO 8 / 10x10` and
-  `4 / 10 / 16x16` agree within 9 meV.
+  `4 / 10 / 16x16` agree within 9 meV. With CP2K master (AUTO_RI fix), `RI_AO_RATIO 3` agrees with 5
+  within 8 meV, so 3 is used for the screening ([details](#ri_ao_ratio-with-cp2k-master-cacc660a7e)).
 - **Basis set:** **`aug-TZVP-MOLOPT-GTH-tier-1` is selected for the screening.** Going to TZVP
   tier-2 changes the G0W0+SOC gap by -0.015 to +0.074 eV at 1.6-2.1x the cost, whereas the
   smaller basis sets deviate by up to 0.26 eV (DZVP tier-1) and 0.45 eV (SZV tier-2, h-BN).
@@ -31,6 +32,31 @@ G0W0+SOC indirect gap with aug-TZVP tier-1 and the deviation of the other basis 
 <!-- basis-choice:end -->
 
 Full results for all 120 cases: [`RESULTS.md`](RESULTS.md). Gap plots: [below](#gap-plots).
+
+### RI_AO_RATIO with CP2K master (cacc660a7e)
+
+In commit `d002a77` (used for the 120 cases above) AUTO_RI often generated fewer RI functions than
+requested, so `RI_AO_RATIO 4` behaved like 3. This was fixed in CP2K master (PR #6775). The
+TZVP tier-1 / GPW / `RS_AO_RATIO 10` / 16x16 cases were therefore repeated with master `cacc660a7e`
+(2026-12-08) on Otus, with the basis and potentials from CP2K master `data/`
+(`BASIS_AUG_MOLOPT_GTH`, `GTH_SOC_POTENTIALS`) and `RI_AO_RATIO` 3, 4 and 5:
+
+<!-- ri-ratio:start -->
+| Material | G0W0+SOC, RI 3 / 4 / 5 (eV) | max \|3 − 5\| G0W0, +SOC (meV) | RI functions 3 / 4 / 5 | time RI 3 / RI 4 | RI 4: cacc660a7e − d002a77 (meV) |
+|:--|:--|--:|:--|--:|--:|
+| 2D_MoS2 | 2.347 / 2.346 / 2.346 | 1 | 444 / 593 / 740 | 0.71 | +4 |
+| 2D_MoSe2 | 1.978 / 1.981 / 1.981 | 3 | 444 / 592 / 740 | 0.92 | +3 |
+| 2D_WS2 | 2.379 / 2.379 / 2.378 | 3 | 444 / 592 / 740 | 0.95 | +9 |
+| 2D_WSe2 | 1.951 / 1.951 / 1.951 | 1 | 444 / 592 / 740 | 1.02 | +2 |
+| h-BN | 7.073 / 7.070 / 7.065 | 8 | 270 / 360 / 450 | 0.73 | +9 |
+| O2Sn2 | 5.000 / 5.001 / 5.001 | 1 | 456 / 608 / 760 | 0.80 | +1 |
+<!-- ri-ratio:end -->
+
+**`RI_AO_RATIO 3` is sufficient:** it agrees with ratio 5 within 8 meV (≤ 3 meV except h-BN) at
+0.7-1.0x the cost of ratio 4. The fix is visible in the number of RI functions, which now scales with
+the requested ratio. At ratio 4 the new code changes the G0W0+SOC gaps by only +1 to +9 meV
+compared with `d002a77`. Inputs, outputs and the job script are in
+[`ri_aoratio_cacc660a7e/`](ri_aoratio_cacc660a7e/) (table: [`RESULTS.md`](ri_aoratio_cacc660a7e/RESULTS.md)).
 
 ## Scope
 
@@ -117,6 +143,8 @@ The `O2Sn2__aug_DZVP_MOLOPT_GTH_tier_1__gapw__ri4rs10_k16` case oscillated with 
 - `scripts/sync_results.sh`: copies `run.out` of completed cases from ROSI
 - `scripts/make_results_table.py`: generates `RESULTS.md` and the basis-choice table in this README
 - `scripts/plot_gw_gaps.py`: plots gaps by structure, one line per basis/method/RI-RS setting
+- `ri_aoratio_cacc660a7e/`: RI_AO_RATIO 3/4/5 cases with CP2K master `cacc660a7e` (inputs, outputs, manifest, job script)
+- `scripts/make_ri_table.py`: generates the RI_AO_RATIO table in this README and `ri_aoratio_cacc660a7e/RESULTS.md`
 
 ## Gap plots
 
